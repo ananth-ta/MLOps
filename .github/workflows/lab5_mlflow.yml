@@ -1,0 +1,55 @@
+name: Lab 5 - MLflow Tracking and Registry
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Labs/Experiment_Tracking_Labs/Mlflow_Labs/Lab1/**'
+      - '.github/workflows/lab5_mlflow.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'Labs/Experiment_Tracking_Labs/Mlflow_Labs/Lab1/**'
+      - '.github/workflows/lab5_mlflow.yml'
+  workflow_dispatch:
+
+env:
+  MLFLOW_DISABLE_AGENT_HINT: '1'
+
+jobs:
+  track-register-serve:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Labs/Experiment_Tracking_Labs/Mlflow_Labs/Lab1
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+
+    - name: Install dependencies
+      run: pip install -r requirements.txt pytest==9.2.0
+
+    - name: Tests (tracking, sweep, promotion gate)
+      run: pytest -v tests
+
+    - name: Run a sweep and register the champion
+      run: python src/sweep.py
+
+    - name: A worse sweep must not replace the champion
+      run: |
+        python src/sweep.py --alphas 1.0 --l1-ratios 0.9 | tee sweep2.log
+        grep -q "champion unchanged" sweep2.log
+
+    - name: Serve the champion and score over HTTP
+      run: |
+        mlflow models serve -m "models:/wine-quality-elasticnet@champion" --env-manager local -p 5001 &
+        for i in $(seq 1 60); do curl -sf localhost:5001/ping && break; sleep 1; done
+        python src/predict.py --server http://127.0.0.1:5001

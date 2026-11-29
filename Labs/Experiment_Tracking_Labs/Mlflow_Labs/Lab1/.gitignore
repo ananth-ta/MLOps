@@ -1,0 +1,8 @@
+# MLflow's local tracking database and artifact store: per-machine results, not source code
+mlflow.db
+mlruns/
+mlartifacts/
+
+.venv/
+__pycache__/
+.pytest_cache/
