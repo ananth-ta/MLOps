@@ -17,6 +17,7 @@ Labs are selected from the official list in the course repository, with one lab 
 | 2 | [GCP_Labs/Cloud_Runner_Labs/Begineer_Lab](Labs/GCP_Labs/Cloud_Runner_Labs/Begineer_Lab/) | GCP - Cloud Run (container deployment, autoscaling, canary releases) | [Lab Assignment 2](https://northeastern.instructure.com/courses/264015/assignments/3497093) |
 | 3 | [Data_Labs/DVC_Labs/Lab_1](Labs/Data_Labs/DVC_Labs/Lab_1/) | DVC (data versioning, reproducible pipelines, experiments) | [Lab Assignment 3](https://northeastern.instructure.com/courses/264015/assignments/3497094) |
 | 4 | [API_Labs/FastAPI_Labs](Labs/API_Labs/FastAPI_Labs/) | APIs - FastAPI model serving (validation, batch predictions, health/model info) | [Lab Assignment 4](https://northeastern.instructure.com/courses/264015/assignments/3497095) |
-| 5 | [Experiment_Tracking_Labs/Mlflow_Labs/Lab1](Labs/Experiment_Tracking_Labs/Mlflow_Labs/Lab1/) | Experiment tracking - MLflow (sweeps, model registry, promotion gate, serving) | [Lab Assignment 5](CANVAS_LINK_HERE) |
+| 5 | [Experiment_Tracking_Labs/Mlflow_Labs/Lab1](Labs/Experiment_Tracking_Labs/Mlflow_Labs/Lab1/) | Experiment tracking - MLflow (sweeps, model registry, promotion gate, serving) | [Lab Assignment 5](https://northeastern.instructure.com/courses/264015/assignments/3497096) |
+| 6 | [Tensorflow_Labs/TensorBoard](Labs/Tensorflow_Labs/TensorBoard/) | TensorFlow - TensorBoard (HParams sweep, curves, histograms, graphs, confusion-matrix images) | [Lab Assignment 6](CANVAS_LINK_HERE) |
 
 Lab 1 was originally submitted from [ananth-ta/IE7374-MLOps-Labs](https://github.com/ananth-ta/IE7374-MLOps-Labs), which is now archived.

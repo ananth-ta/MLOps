@@ -1,0 +1,6 @@
+# TensorBoard logs and saved models are generated output
+logs/
+models/
+.venv/
+__pycache__/
+.pytest_cache/
